@@ -1,0 +1,69 @@
+roles from coordinates vs FIFA 15/16 team sheets (wide vs central, outfield): 90.1% of 44,992 starts agree (DEF 94.5%, MID 87.6%, FWD 85.6%)
+starts by role: {'CM': 60794, 'CB': 45786, 'FB': 40058, 'WM': 33083, 'ST': 32195, 'GK': 21857, 'W': 6316}
+
+=== Does the way a club plays predict the style of players it starts in each role? ===
+(leave-one-season-out R2 pooled over skills, ridge 300, seasons 2010/2011-2014/2015)
+source  FIFA tactics   both  match events
+role                                     
+GK             0.029  0.034         0.006
+CB             0.014  0.018         0.007
+FB             0.027  0.034         0.013
+CM             0.045  0.049         0.009
+WM             0.030  0.039         0.011
+ST             0.022  0.025         0.006
+W              0.008  0.009         0.013
+
+example demands (2015 window):
+          club                                               plays_like role  starters_per_match                                  wants_more                                    wants_less
+Leicester City              yellow cards -1.6, corners +1.2, shots +0.6   GK                1.00              sprint speed, diving, handling          short passing, long passing, kicking
+Leicester City              yellow cards -1.6, corners +1.2, shots +0.6   CB                2.29             sprint speed, balance, strength shot power, defensive work rate, long passing
+Leicester City              yellow cards -1.6, corners +1.2, shots +0.6   FB                1.63         balance, sprint speed, acceleration                reactions, curve, long passing
+Leicester City              yellow cards -1.6, corners +1.2, shots +0.6   CM                2.32         sprint speed, acceleration, jumping            aggression, shot power, long shots
+Leicester City              yellow cards -1.6, corners +1.2, shots +0.6   WM                1.79         sprint speed, stamina, acceleration          aggression, heading, standing tackle
+Leicester City              yellow cards -1.6, corners +1.2, shots +0.6   ST                1.82                 balance, heading, reactions                curve, ball control, dribbling
+  FC Barcelona possession +1.9, yellow cards -1.9, fouls committed -1.6   GK                1.00        kicking, short passing, long passing            handling, reflexes, GK positioning
+  FC Barcelona possession +1.9, yellow cards -1.9, fouls committed -1.6   CB                2.00  short passing, attacking work rate, vision                  aggression, heading, marking
+  FC Barcelona possession +1.9, yellow cards -1.9, fouls committed -1.6   FB                2.00              agility, acceleration, balance                 strength, aggression, heading
+  FC Barcelona possession +1.9, yellow cards -1.9, fouls committed -1.6   CM                3.00          vision, short passing, positioning            shot power, long shots, aggression
+  FC Barcelona possession +1.9, yellow cards -1.9, fouls committed -1.6   ST                1.00                   reactions, balance, curve              shot power, aggression, strength
+  FC Barcelona possession +1.9, yellow cards -1.9, fouls committed -1.6    W                2.00     reactions, defensive work rate, balance              shot power, long shots, strength
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8   GK                1.00         diving, short passing, long passing                      GK positioning, handling
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8   CB                2.47              balance, vision, short passing        interceptions, jumping, sliding tackle
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8   FB                1.05              balance, short passing, vision                  stamina, strength, dribbling
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8   CM                2.63         sprint speed, acceleration, agility                 shot power, curve, aggression
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8   WM                1.26         acceleration, agility, sprint speed               aggression, jumping, shot power
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8   ST                1.26         short passing, crossing, long shots                  aggression, jumping, volleys
+     Liverpool           corners -1.1, fouls committed -0.9, shots +0.8    W                1.32    strength, reactions, defensive work rate                 curve, long shots, aggression
+      Juventus              crosses +1.5, corners -1.0, possession -0.9   GK                1.00 GK positioning, short passing, long passing               kicking, reflexes, sprint speed
+      Juventus              crosses +1.5, corners -1.0, possession -0.9   CB                2.45             jumping, shot power, long shots          short passing, stamina, ball control
+      Juventus              crosses +1.5, corners -1.0, possession -0.9   FB                1.11               aggression, curve, shot power                 vision, marking, acceleration
+      Juventus              crosses +1.5, corners -1.0, possession -0.9   CM                3.37                 ball control, curve, vision                    jumping, stamina, strength
+      Juventus              crosses +1.5, corners -1.0, possession -0.9   WM                0.95  interceptions, standing tackle, aggression                 finishing, agility, dribbling
+      Juventus              crosses +1.5, corners -1.0, possession -0.9   ST                2.08          curve, short passing, ball control               shot power, long shots, stamina
+
+=== Test A: real transfers, summers 2011-2015 ===
+Transfermarkt: every summer signing: 352 moves, mean share started 0.51, none 5.7%
+   gap             +0.065 (+0.034 to +0.096), p 0.000
+   role_slots      +0.009 (-0.155 to +0.173), p 0.917
+   fit_tactical_z  +0.019 (-0.117 to +0.154), p 0.789
+   fit_squad_z     +0.003 (-0.125 to +0.130), p 0.969
+   leave-one-window-out Brier vs base: + tactical fit +0.00096 (+0.00014 to +0.00177); + squad fit +0.00010 (-0.00008 to +0.00030); + both +0.00100 (+0.00019 to +0.00177)
+line-ups: summer signings who started: 834 moves, mean share started 0.51, none 0.0%
+   gap             +0.073 (+0.055 to +0.092), p 0.000
+   role_slots      +0.077 (-0.027 to +0.181), p 0.145
+   fit_tactical_z  -0.011 (-0.100 to +0.078), p 0.809
+   fit_squad_z     -0.036 (-0.111 to +0.040), p 0.352
+   leave-one-window-out Brier vs base: + tactical fit +0.00005 (-0.00024 to +0.00036); + squad fit -0.00006 (-0.00041 to +0.00031); + both +0.00001 (-0.00041 to +0.00045)
+both: 1,186 moves, mean share started 0.51, none 1.7%
+   gap             +0.070 (+0.054 to +0.086), p 0.000
+   role_slots      +0.057 (-0.019 to +0.132), p 0.141
+   fit_tactical_z  -0.002 (-0.075 to +0.071), p 0.959
+   fit_squad_z     -0.026 (-0.091 to +0.039), p 0.426
+   leave-one-window-out Brier vs base: + tactical fit +0.00014 (-0.00003 to +0.00032); + squad fit -0.00001 (-0.00023 to +0.00020); + both +0.00011 (-0.00013 to +0.00036)
+
+=== Test B: XI tactical coherence in match forecasts (walk-forward) ===
+test_season  coef_coh_per_sd      p  coverage
+  2013/2014           0.1187 0.0000    1.0000
+  2014/2015           0.0840 0.0005    0.9951
+  2015/2016           0.0810 0.0002    0.9951
+{'n_test': 5477, 'log_loss_M1a': 0.97986, 'log_loss_M1a_coh': 0.98057, 'diff': 0.00071, 'ci_low': -0.00075, 'ci_high': 0.0022}

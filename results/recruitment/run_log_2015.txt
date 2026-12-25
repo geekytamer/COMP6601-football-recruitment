@@ -1,0 +1,237 @@
+window 2015-07-01: replaying 2014/2015; model trained on 9,107 matches (2010/2011-2014/2015); contract horizon 3 seasons
+candidate pool: 1,583 players (>= 10 starts in 2014/2015, FIFA rating and Transfermarkt value before the window); by unit {'MID': 645, 'DEF': 587, 'FWD': 236, 'GK': 115}
+tactical context: style and demand models fitted on 2010/2011-2014/2015; fit SD 0.91 (tactical), 3.45 (squad); shortlists drop fit_z < -1.0
+
+=== Ageing model: 39,386 player-years, R2 0.29 ===
+yearly rating change, 70-rated player (potential = rating), by age: {18: -0.0, 21: 0.1, 24: -0.1, 27: -0.4, 30: -0.8, 33: -1.1, 35: -1.3}
+yearly rating change, 85-rated player (potential = rating), by age: {18: -1.0, 21: -0.9, 24: -1.1, 27: -1.4, 30: -1.8, 33: -2.1, 35: -2.3}
+per point above 70: -0.20/year, extra per point above 80: +0.40/year; per point of potential above rating: +0.14/year
+chance a 75+ player is still playing a year later: {28: 0.98, 29: 0.98, 30: 0.98, 31: 0.96, 32: 0.96, 33: 0.93, 34: 0.89, 35: 0.87, 36: 0.81, 37: 0.78}
+
+=== Season points per +1 FIFA rating point of one starter ===
+               model unit  starters_in_unit  pts_per_rating_point_season  ci_low  ci_high
+M1a (decision model)   GK              1.00                         0.17    0.13     0.21
+M1a (decision model)  DEF              3.91                         0.17    0.13     0.21
+M1a (decision model)  MID              4.29                         0.17    0.13     0.21
+M1a (decision model)  FWD              1.78                         0.17    0.13     0.21
+ M1 (position units)   GK              1.00                        -0.10   -0.26     0.05
+ M1 (position units)  DEF              3.91                         0.20    0.10     0.29
+ M1 (position units)  MID              4.29                         0.23    0.15     0.31
+ M1 (position units)  FWD              1.78                         0.14    0.02     0.26
+
+=== Market price by unit (Transfermarkt, fitted at rating 80, age 26) ===
+unit   n  value_eur_m_rating80_age26  pct_more_per_rating_point
+ DEF 587                       13.84                      21.32
+ FWD 236                       16.19                      21.76
+  GK 115                       10.01                      20.83
+ MID 645                       14.66                      21.12
+
+all 98 clubs: results/recruitment/all_clubs_top_2015.csv
+
+=== Liverpool: 2014/2015 actual 62 pts, model 65.5 (squad rated at 2015-07-01); XI quality 78.6 ===
+regular XI (rating at window): GK: Simon Mignolet 80; DEF: Martin Skrtel 80, Mamadou Sakho 80, Dejan Lovren 79, Emre Can 73; MID: Steven Gerrard 81, Jordan Henderson 79, Lucas Leiva 79, Joe Allen 76; FWD: Philippe Coutinho 82, Raheem Sterling 80, Adam Lallana 80
+how Liverpool plays (2014/2015, vs what its strength implies): corners -1.1, fouls committed -0.9, shots +0.8, yellow cards -0.4
+   goalkeeper (1.0 per match): wants more diving, short passing, long passing; less GK positioning, handling
+   centre-back (2.5 per match): wants more balance, vision, short passing; less interceptions, jumping, sliding tackle
+   full-back (1.1 per match): wants more balance, short passing, vision; less stamina, strength, dribbling
+   central midfielder (2.6 per match): wants more sprint speed, acceleration, agility; less shot power, curve, aggression
+   wide midfielder (1.3 per match): wants more acceleration, agility, sprint speed; less aggression, jumping, shot power
+   striker (1.3 per match): wants more short passing, crossing, long shots; less aggression, jumping, volleys
+   winger (1.3 per match): wants more strength, reactions, defensive work rate; less curve, long shots, aggression
+realistic targets: 1408 of 1567; 200 left out as tactical misfits (fit_z < -1.0)
+most points over 3 seasons (realistic, tactically acceptable):
+             name          club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+      Mesut Oezil           Arsenal           CM 26.7              86      83.32         40.0        29.64     1.85      5.21         6.94         0.75   1.82    strong
+  Kevin de Bruyne     VfL Wolfsburg           CM 24.0              85      82.89         35.0        14.04     1.69      4.86         6.48         0.99   0.64      good
+   Alexis Sanchez           Arsenal            W 26.5              85      82.15         45.0        26.52     1.28      3.55         4.41         0.50   0.19   neutral
+    Santi Cazorla           Arsenal           CM 30.5              85      80.08         26.0        23.40     1.32      3.44         4.66         0.70   0.53      good
+      Hugo Lloris Tottenham Hotspur           GK 28.5              85      80.95         20.0        24.96     1.11      3.34        -2.10         0.74  -0.10   neutral
+Benedikt Hoewedes     FC Schalke 04           CB 27.3              82      77.34         18.0        21.84     1.45      3.33         3.74         0.84   0.33   neutral
+      Carlos Vela     Real Sociedad            W 26.3              83      79.45         18.0        18.72     1.18      3.17         3.32         0.86   0.28   neutral
+ Nicolas Otamendi       Valencia CF           CB 27.4              83      79.21         18.0        14.04     1.16      3.11         3.48         0.97   0.40      good
+why they fit (+ helps, - hurts):
+   Mesut Oezil: strong (+1.8) - fits: low shot power, low standing tackle, low interceptions
+   Kevin de Bruyne: good (+0.6) - fits: low standing tackle, low sliding tackle, low aggression
+   Alexis Sanchez: neutral (+0.2) - fits: high defensive work rate, low curve; against: high aggression
+   Santi Cazorla: good (+0.5) - fits: low aggression, low shot power; against: high curve
+   Hugo Lloris: neutral (-0.1) - fits: low GK positioning; against: low kicking, low short passing
+   Benedikt Hoewedes: neutral (+0.3) - fits: high crossing, low defensive work rate, high short passing
+   Carlos Vela: neutral (+0.3) - fits: low shot power; against: low defensive work rate, low reactions
+   Nicolas Otamendi: good (+0.4) - fits: high balance, high finishing; against: high jumping
+best value (realistic, tactically acceptable, >= 1 point):
+                 name                 club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+                Naldo            VfL Wolfsburg           CB 32.8              83      76.75          5.0        12.48     1.07      2.24         2.50         1.28   0.45      good
+       Tony Jantschke Borussia Mönchengladbach           CB 25.2              78      74.90          7.5         7.80     0.76      1.62         1.80         1.06   0.55      good
+      Kevin de Bruyne            VfL Wolfsburg           CM 24.0              85      82.89         35.0        14.04     1.69      4.86         6.48         0.99   0.64      good
+     Nicolas Otamendi              Valencia CF           CB 27.4              83      79.21         18.0        14.04     1.16      3.11         3.48         0.97   0.40      good
+Mateo Pablo Musacchio            Villarreal CF           CB 24.8              80      77.33          9.0         9.36     0.64      1.78         1.98         0.97   0.88      good
+          Nabil Fekir       Olympique Lyonnais           CM 22.0              79      77.26         12.0         4.68     0.47      1.60         1.75         0.96   0.71      good
+M1a vs M1 (position units): rank correlation 0.802, realistic top-20 overlap 16/20
+best set of up to 3 realistic, tactically acceptable signings by budget (EUR m, fees + 3 seasons of wages):
+ budget_eur_m  gain_pts  cost_eur_m                                                                                                                                                                                          signings
+           25      3.10        23.6                                                                        Naldo (CB, 33y, 83, fit good, fee 5.0m + wages 12.5m); Abdul Rahman Baba (FB, 21y, 75, fit neutral, fee 5.0m + wages 1.1m)
+           50      5.02        47.0                Naldo (CB, 33y, 83, fit good, fee 5.0m + wages 12.5m); Oscar de Marcos (FB, 26y, 78, fit weak, fee 5.0m + wages 7.8m); Nabil Fekir (CM, 22y, 79, fit good, fee 12.0m + wages 4.7m)
+          100      9.64        98.1           Naldo (CB, 33y, 83, fit good, fee 5.0m + wages 12.5m); Bernd Leno (GK, 23y, 83, fit neutral, fee 16.0m + wages 15.6m); Kevin de Bruyne (CM, 24y, 85, fit good, fee 35.0m + wages 14.0m)
+          200     12.43       163.6 Hugo Lloris (GK, 28y, 85, fit neutral, fee 20.0m + wages 25.0m); Mesut Oezil (CM, 27y, 86, fit strong, fee 40.0m + wages 29.6m); Kevin de Bruyne (CM, 24y, 85, fit good, fee 35.0m + wages 14.0m)
+what Liverpool actually did: 5 signings from the pool started >= 5 in 2015/2016; points 62 -> 60
+             name            club_now role_at_club  age  overall_rating  cost_eur_m  gain_s1  gain_pts  rank_gain  rank_value_realistic  fit_z fit_label  starts_next
+  Roberto Firmino TSG 1899 Hoffenheim           CM 23.7              81       34.36     0.65      1.89      107.0                  45.0   1.55    strong           24
+Christian Benteke         Aston Villa           ST 24.6              81       24.92     0.38      1.02      194.0                  72.0  -0.77      weak           14
+  Nathaniel Clyne         Southampton           FB 24.2              76       17.46     0.33      0.83      249.0                   NaN  -0.06   neutral           33
+     James Milner     Manchester City            W 29.5              79       28.04     0.29      0.51      344.0                   NaN  -0.94      weak           28
+     Divock Origi          LOSC Lille           ST 20.2              75       15.24     0.03      0.33      471.0                   NaN   1.04    strong            7
+
+=== Chelsea: 2014/2015 actual 87 pts, model 78.6 (squad rated at 2015-07-01); XI quality 83.0 ===
+regular XI (rating at window): GK: Thibaut Courtois 86; DEF: John Terry 83, Branislav Ivanovic 81, Gary Cahill 81, Cesar Azpilicueta 81; MID: Eden Hazard 88, Cesc Fabregas 85, Oscar 84, Nemanja Matic 83, Willian 82; FWD: Diego Costa 85
+how Chelsea plays (2014/2015, vs what its strength implies): possession -1.9, fouls committed -0.7, shots -0.7, shots conceded +0.5
+   goalkeeper (1.0 per match): wants more diving, reflexes, long passing; less sprint speed, handling, kicking
+   centre-back (2.0 per match): wants more balance, defensive work rate, heading; less dribbling, attacking work rate, short passing
+   full-back (2.0 per match): wants more heading, short passing, marking; less sprint speed, acceleration, stamina
+   central midfielder (3.0 per match): wants more heading, volleys, sprint speed; less curve, positioning, attacking work rate
+   wide midfielder (1.9 per match): wants more short passing, heading, marking; less ball control, positioning, balance
+   striker (1.0 per match): wants more short passing, crossing, vision; less jumping, reactions, aggression
+realistic targets: 1554 of 1569; 379 left out as tactical misfits (fit_z < -1.0), incl. from the top 20 by points: Lionel Messi (-1.2: against: high balance, low interceptions, low standing tackle), Jerome Boateng (-1.0: against: high dribbling, low defensive work rate, low marking), Andres Iniesta (-1.5: against: low heading, low shot power, low aggression), David Silva (-1.6: against: low heading, low aggression, low marking), Mario Goetze (-1.3: against: low heading, low aggression, low marking), Mesut Oezil (-1.8: against: low heading, low marking, low stamina), Thiago Silva (-2.1: against: high attacking work rate, high dribbling, high long passing), Mats Hummels (-2.1: against: high attacking work rate, high dribbling, high long passing), Neymar (-1.8: fits: low vision; against: low short passing, low crossing), Vincent Kompany (-1.2: against: high dribbling, low balance, high short passing), Juan Mata (-1.2: against: low aggression, low marking, low sliding tackle)
+most points over 3 seasons (realistic, tactically acceptable):
+                  name          club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+          Arjen Robben  FC Bayern Munich           CM 31.4              90      87.39         33.0        42.90     1.78      5.34         7.34         0.70  -0.88      weak
+           Luis Suarez      FC Barcelona           WM 28.4              89      87.07         60.0        46.80     1.48      4.89         5.00         0.46   0.46      good
+            Marco Reus Borussia Dortmund           CM 26.1              86      83.68         50.0        28.08     1.15      3.62         4.97         0.46  -0.62      weak
+Bastian Schweinsteiger  FC Bayern Munich           CM 30.9              88      84.67         28.0        31.20     1.21      3.60         4.95         0.61   0.37      good
+        Thomas Mueller  FC Bayern Munich           CM 25.8              86      83.81         55.0        31.20     1.01      3.30         3.48         0.38   0.33      good
+       Kevin de Bruyne     VfL Wolfsburg           CM 24.0              85      82.89         35.0        14.04     1.00      3.20         4.40         0.65  -0.50      weak
+        Angel Di Maria Manchester United           CM 27.4              85      81.19         65.0        35.88     1.00      2.95         3.24         0.29  -0.06   neutral
+          Philipp Lahm  FC Bayern Munich           CM 31.6              87      82.80         28.0        29.64     1.03      2.86         3.93         0.50  -0.46      weak
+why they fit (+ helps, - hurts):
+   Arjen Robben: weak (-0.9) - fits: high sprint speed; against: low heading, low aggression
+   Luis Suarez: good (+0.5) - fits: low balance; against: low short passing, low crossing
+   Marco Reus: weak (-0.6) - fits: high sprint speed; against: low heading, low aggression
+   Bastian Schweinsteiger: good (+0.4) - fits: high heading; against: low sprint speed, low acceleration
+   Thomas Mueller: good (+0.3) - fits: high heading, high sprint speed; against: low aggression
+   Kevin de Bruyne: weak (-0.5) - against: low heading, low marking, low aggression
+   Angel Di Maria: neutral (-0.1) - fits: high sprint speed, high crossing; against: low heading
+   Philipp Lahm: weak (-0.5) - against: low shot power, low long shots, low aggression
+best value (realistic, tactically acceptable, >= 1 point):
+                  name          club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+          Arjen Robben  FC Bayern Munich           CM 31.4              90      87.39         33.0        42.90     1.78      5.34         7.34         0.70  -0.88      weak
+       Kevin de Bruyne     VfL Wolfsburg           CM 24.0              85      82.89         35.0        14.04     1.00      3.20         4.40         0.65  -0.50      weak
+Bastian Schweinsteiger  FC Bayern Munich           CM 30.9              88      84.67         28.0        31.20     1.21      3.60         4.95         0.61   0.37      good
+      Nicolas Otamendi       Valencia CF           CB 27.4              83      79.21         18.0        14.04     0.49      1.62         1.91         0.51  -0.59      weak
+          Philipp Lahm  FC Bayern Munich           CM 31.6              87      82.80         28.0        29.64     1.03      2.86         3.93         0.50  -0.46      weak
+            Marco Reus Borussia Dortmund           CM 26.1              86      83.68         50.0        28.08     1.15      3.62         4.97         0.46  -0.62      weak
+M1a vs M1 (position units): rank correlation 0.909, realistic top-20 overlap 16/20
+best set of up to 3 realistic, tactically acceptable signings by budget (EUR m, fees + 3 seasons of wages):
+ budget_eur_m  gain_pts  cost_eur_m                                                                                                                                                                                                       signings
+           25      0.60        23.0                                                                                                                                                Ross Barkley (CM, 22y, 78, fit neutral, fee 16.0m + wages 7.0m)
+           50      3.20        49.0                                                                                                                                               Kevin de Bruyne (CM, 24y, 85, fit weak, fee 35.0m + wages 14.0m)
+          100      5.83        98.7                                                                              Aymeric Laporte (CB, 21y, 80, fit neutral, fee 15.0m + wages 7.8m); Arjen Robben (CM, 31y, 90, fit weak, fee 33.0m + wages 42.9m)
+          200     10.44       193.0 Zlatan Ibrahimovic (ST, 34y, 89, fit neutral, fee 15.0m + wages 42.9m); Arjen Robben (CM, 31y, 90, fit weak, fee 33.0m + wages 42.9m); Bastian Schweinsteiger (CM, 31y, 88, fit good, fee 28.0m + wages 31.2m)
+what Chelsea actually did: 3 signings from the pool started >= 5 in 2015/2016; points 87 -> 50
+             name     club_now role_at_club  age  overall_rating  cost_eur_m  gain_s1  gain_pts  rank_gain  rank_value_realistic  fit_z fit_label  starts_next
+  Pedro Rodriguez FC Barcelona           WM 27.9              83       44.96     0.35      1.06       62.0                  53.0  -0.57      weak           24
+    Asmir Begovic   Stoke City           GK 28.0              82       28.60     0.00      0.00      965.0                   NaN  -0.22   neutral           15
+Abdul Rahman Baba  FC Augsburg           FB 21.0              75        6.09     0.00     -0.00     1323.0                   NaN  -2.09    misfit           11
+
+=== Leicester City: 2014/2015 actual 41 pts, model 35.3 (squad rated at 2015-07-01); XI quality 70.8 ===
+regular XI (rating at window): GK: Kasper Schmeichel 74; DEF: Wes Morgan 71, Marcin Wasilewski 70, Ritchie De Laet 70, Paul Konchesky 68; MID: Esteban Cambiasso 78, Riyad Mahrez 70, Matthew James 68, Jeffrey Schlupp 66; FWD: Jose Leonardo Ulloa 73, Jamie Vardy 70
+how Leicester City plays (2014/2015, vs what its strength implies): yellow cards -1.6, corners +1.2, shots +0.6, crosses -0.3
+   goalkeeper (1.0 per match): wants more sprint speed, diving, handling; less short passing, long passing, kicking
+   centre-back (2.3 per match): wants more sprint speed, balance, strength; less shot power, defensive work rate, long passing
+   full-back (1.6 per match): wants more balance, sprint speed, acceleration; less reactions, curve, long passing
+   central midfielder (2.3 per match): wants more sprint speed, acceleration, jumping; less aggression, shot power, long shots
+   wide midfielder (1.8 per match): wants more sprint speed, stamina, acceleration; less aggression, heading, standing tackle
+   striker (1.8 per match): wants more balance, heading, reactions; less curve, ball control, dribbling
+realistic targets: 285 of 1565; 27 left out as tactical misfits (fit_z < -1.0), incl. from the top 20 by points: Antonio Cassano (-2.4: against: low jumping, low heading, high ball control), Panagiotis Tachtsidis (-1.2: against: low sprint speed, low acceleration, low agility)
+most points over 3 seasons (realistic, tactically acceptable):
+                     name                 club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+            Victor Ibarbo                 Cagliari           ST 25.1              78      75.16          8.0         5.46     1.48      3.63         4.46         2.70  -0.33      weak
+        Raphael Guerreiro               FC Lorient           WM 21.5              74      74.40          7.5         2.34     1.12      3.37         4.18         3.43   0.04   neutral
+              Daniel Wass Évian Thonon Gaillard FC           CM 26.1              76      73.79          5.0         5.46     1.30      3.16         4.30         3.02   0.48      good
+              Aissa Mandi           Stade de Reims           FB 23.7              76      74.18          4.0         4.68     1.04      2.97         3.50         3.42  -0.28   neutral
+Federico Nicolas Cartabia               Córdoba CF           CM 22.4              74      74.02          5.0         4.68     1.06      2.87         3.90         2.96   1.10    strong
+         Paul-Jose M'Poku                 Cagliari           CM 23.2              74      73.71          5.0         7.80     1.05      2.80         3.81         2.18   0.50      good
+        Wissam Ben Yedder              Toulouse FC           ST 24.9              77      74.95          8.0         7.80     0.95      2.71         2.36         1.71  -0.61      weak
+         Silvestre Varela                    Parma           WM 30.4              78      73.29          5.0         9.36     1.30      2.70         3.67         1.88   0.08   neutral
+why they fit (+ helps, - hurts):
+   Victor Ibarbo: weak (-0.3) - against: low reactions, low balance, high dribbling
+   Raphael Guerreiro: neutral (+0.0) - against: high marking, high standing tackle, high sliding tackle
+   Daniel Wass: good (+0.5) - fits: high sprint speed, high acceleration; against: high shot power
+   Aissa Mandi: neutral (-0.3) - against: low stamina, low acceleration, low sprint speed
+   Federico Nicolas Cartabia: strong (+1.1) - fits: high acceleration, high agility; against: low strength
+   Paul-Jose M'Poku: good (+0.5) - fits: high sprint speed, high jumping; against: high shot power
+   Wissam Ben Yedder: weak (-0.6) - against: high ball control, low strength, high curve
+   Silvestre Varela: neutral (+0.1) - fits: low aggression; against: low stamina, high shot power
+best value (realistic, tactically acceptable, >= 1 point):
+              name       club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+       Jacopo Sala  Hellas Verona           CM 23.6              70      71.47          0.9         0.78     0.47      1.73         2.15        10.30   0.05   neutral
+Francois Moubandje    Toulouse FC           CB 25.0              72      71.42          1.5         0.62     0.63      2.03         2.35         9.53   0.61      good
+  Romain Metannire        FC Metz           FB 25.3              72      71.94          2.0         1.40     0.58      1.84         2.15         5.40   0.73      good
+Benjamin Moukandjo Stade de Reims           ST 26.6              74      72.29          2.5         1.40     0.89      2.10         2.59         5.37  -0.20   neutral
+     Antoine Conte Stade de Reims           CB 21.4              70      71.13          2.0         1.09     0.40      1.64         1.90         5.30   0.30   neutral
+      Jordan Amavi       OGC Nice           FB 21.3              72      73.16          4.0         0.62     0.63      2.17         2.55         4.70   0.87      good
+M1a vs M1 (position units): rank correlation 0.867, realistic top-20 overlap 16/20
+best set of up to 3 realistic, tactically acceptable signings by budget (EUR m, fees + 3 seasons of wages):
+ budget_eur_m  gain_pts  cost_eur_m                                                                                                                                                                                                      signings
+           25      8.15        24.0              Francois Moubandje (CB, 25y, 72, fit good, fee 1.5m + wages 0.6m); Victor Ibarbo (ST, 25y, 78, fit weak, fee 8.0m + wages 5.5m); Carlos Carbonero (CM, 25y, 74, fit good, fee 3.0m + wages 5.5m)
+           50      9.48        33.0 Victor Ibarbo (ST, 25y, 78, fit weak, fee 8.0m + wages 5.5m); Raphael Guerreiro (WM, 22y, 74, fit neutral, fee 7.5m + wages 2.3m); Federico Nicolas Cartabia (CM, 22y, 74, fit strong, fee 5.0m + wages 4.7m)
+          100      9.48        33.0 Victor Ibarbo (ST, 25y, 78, fit weak, fee 8.0m + wages 5.5m); Raphael Guerreiro (WM, 22y, 74, fit neutral, fee 7.5m + wages 2.3m); Federico Nicolas Cartabia (CM, 22y, 74, fit strong, fee 5.0m + wages 4.7m)
+          200      9.48        33.0 Victor Ibarbo (ST, 25y, 78, fit weak, fee 8.0m + wages 5.5m); Raphael Guerreiro (WM, 22y, 74, fit neutral, fee 7.5m + wages 2.3m); Federico Nicolas Cartabia (CM, 22y, 74, fit strong, fee 5.0m + wages 4.7m)
+what Leicester City actually did: 2 signings from the pool started >= 5 in 2015/2016; points 41 -> 81
+           name      club_now role_at_club  age  overall_rating  cost_eur_m  gain_s1  gain_pts  rank_gain  rank_value_realistic  fit_z fit_label  starts_next
+Christian Fuchs FC Schalke 04           WM 29.2              73       12.36     0.83      1.98      787.0                   NaN  -1.54    misfit           30
+   N'Golo Kante       SM Caen           CM 24.3              73        7.62     0.74      1.96      799.0                  53.0   0.41      good           33
+
+=== Valencia CF: 2014/2015 actual 77 pts, model 65.0 (squad rated at 2015-07-01); XI quality 79.1 ===
+regular XI (rating at window): GK: Diego Alves 82; DEF: Nicolas Otamendi 83, Shkodran Mustafi 78, Jose Gaya 76, Antonio Barragan 76; MID: Daniel Parejo 81, Pablo Piatti 80, Javi Fuego 79, Andre Gomes 76; FWD: Alvaro Negredo 83, Francisco Alcacer 80
+how Valencia CF plays (2014/2015, vs what its strength implies): corners -1.7, fouls committed +1.2, shots -1.1, possession -0.5
+   goalkeeper (1.0 per match): wants more kicking, diving, short passing; less GK positioning, handling
+   centre-back (2.1 per match): wants more positioning, short passing, long passing; less marking, standing tackle, heading
+   full-back (1.8 per match): wants more interceptions, reactions, finishing; less dribbling, short passing, shot power
+   central midfielder (2.9 per match): wants more vision, curve, short passing; less attacking work rate, volleys, jumping
+   wide midfielder (1.2 per match): wants more vision, finishing, positioning; less stamina, sliding tackle, marking
+   striker (1.2 per match): wants more curve, positioning, defensive work rate; less ball control, attacking work rate, jumping
+   winger (0.8 per match): wants more defensive work rate, positioning, attacking work rate; less ball control, curve, volleys
+realistic targets: 1410 of 1569; 184 left out as tactical misfits (fit_z < -1.0)
+most points over 3 seasons (realistic, tactically acceptable):
+             name          club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+      Mesut Oezil           Arsenal           CM 26.7              86      83.32         40.0        29.64     1.75      5.04         6.79         0.72   2.68    strong
+  Kevin de Bruyne     VfL Wolfsburg           CM 24.0              85      82.89         35.0        14.04     1.60      4.71         6.34         0.96  -0.14   neutral
+    Santi Cazorla           Arsenal           CM 30.5              85      80.08         26.0        23.40     1.39      3.63         4.93         0.73   1.20    strong
+   Alexis Sanchez           Arsenal           WM 26.5              85      82.15         45.0        26.52     1.16      3.37         4.26         0.47  -0.24   neutral
+   Miralem Pjanic              Roma           CM 25.2              83      79.22         28.0        17.16     1.07      2.95         4.00         0.65   0.79      good
+Philippe Coutinho         Liverpool           CM 23.0              82      78.88         25.0        12.48     1.03      2.84         3.82         0.76   1.27    strong
+Christian Eriksen Tottenham Hotspur           CM 23.4              82      78.88         27.0        17.16     1.03      2.84         3.82         0.64   0.61      good
+     Aaron Ramsey           Arsenal           CM 24.5              82      78.78         25.0        20.28     1.04      2.81         3.78         0.62  -0.96      weak
+why they fit (+ helps, - hurts):
+   Mesut Oezil: strong (+2.7) - fits: low stamina, low jumping, low sliding tackle
+   Kevin de Bruyne: neutral (-0.1) - fits: low heading, low sliding tackle; against: high attacking work rate
+   Santi Cazorla: strong (+1.2) - fits: low stamina, low heading, low attacking work rate
+   Alexis Sanchez: neutral (-0.2) - fits: low crossing; against: high stamina, low vision
+   Miralem Pjanic: good (+0.8) - fits: low attacking work rate, low strength, low stamina
+   Philippe Coutinho: strong (+1.3) - fits: low aggression; against: high attacking work rate, high acceleration
+   Christian Eriksen: good (+0.6) - fits: low sliding tackle, low jumping; against: high attacking work rate
+   Aaron Ramsey: weak (-1.0) - against: high attacking work rate, high stamina, high volleys
+best value (realistic, tactically acceptable, >= 1 point):
+           name                club_now role_at_club  age  overall_rating  rating_s3  value_eur_m  wages_eur_m  gain_s1  gain_pts  gain_pts_M1  pts_per_10m  fit_z fit_label
+Kevin de Bruyne           VfL Wolfsburg           CM 24.0              85      82.89         35.0        14.04     1.60      4.71         6.34         0.96  -0.14   neutral
+    Nabil Fekir      Olympique Lyonnais           CM 22.0              79      77.26         12.0         4.68     0.47      1.53         2.06         0.92  -0.45      weak
+          Naldo           VfL Wolfsburg           CB 32.8              83      76.75          5.0        12.48     0.88      1.56         1.81         0.89   0.72      good
+Jeremy Toulalan               AS Monaco           CM 31.8              82      75.98          5.0        14.04     0.81      1.67         2.27         0.88   1.36    strong
+    Bojan Krkic              Stoke City           CM 24.8              80      76.56          7.0         9.36     0.53      1.42         1.93         0.87   1.38    strong
+Oscar de Marcos Athletic Club de Bilbao           FB 26.2              78      75.30          5.0         7.80     0.42      1.11         1.27         0.86  -0.15   neutral
+M1a vs M1 (position units): rank correlation 0.867, realistic top-20 overlap 19/20
+best set of up to 3 realistic, tactically acceptable signings by budget (EUR m, fees + 3 seasons of wages):
+ budget_eur_m  gain_pts  cost_eur_m                                                                                                                                                                                                signings
+           25      2.05        22.6                                                                          Oscar de Marcos (FB, 26y, 78, fit neutral, fee 5.0m + wages 7.8m); Samuel Eto'o (CM, 34y, 81, fit weak, fee 2.0m + wages 7.8m)
+           50      4.71        49.0                                                                                                                                     Kevin de Bruyne (CM, 24y, 85, fit neutral, fee 35.0m + wages 14.0m)
+          100      7.94        98.7    Benedikt Hoewedes (CB, 27y, 82, fit good, fee 18.0m + wages 21.8m); Samuel Eto'o (CM, 34y, 81, fit weak, fee 2.0m + wages 7.8m); Kevin de Bruyne (CM, 24y, 85, fit neutral, fee 35.0m + wages 14.0m)
+          200     11.68       158.5 Benedikt Hoewedes (CB, 27y, 82, fit good, fee 18.0m + wages 21.8m); Mesut Oezil (CM, 27y, 86, fit strong, fee 40.0m + wages 29.6m); Kevin de Bruyne (CM, 24y, 85, fit neutral, fee 35.0m + wages 14.0m)
+what Valencia CF actually did: 4 signings from the pool started >= 5 in 2015/2016; points 77 -> 44
+              name         club_now role_at_club  age  overall_rating  cost_eur_m  gain_s1  gain_pts  rank_gain  rank_value_realistic  fit_z fit_label  starts_next
+Guilherme Siqueira  Atlético Madrid           FB 29.2              77       24.04     0.22      0.31      311.0                   NaN  -0.04   neutral           14
+   Aymen Abdennour        AS Monaco           CB 25.9              78       19.36     0.14      0.27      332.0                   NaN   1.07    strong           22
+   Denis Cheryshev    Villarreal CF           WM 24.5              77       15.46     0.12      0.26      338.0                   NaN  -1.02    misfit            6
+        Santi Mina RC Celta de Vigo           WM 19.6              70        2.97     0.00      0.00     1293.0                   NaN   1.41    strong           18
+
+=== Validation: squad change between seasons vs change in points per game ===
+419 team-seasons; slope 0.063 ppg per +1 XI rating (95% CI 0.034 to 0.092), R2 0.11
+decision model implies 0.050 ppg per +1 XI rating (holding Elo and form fixed)

@@ -1,0 +1,13 @@
+learner,model,n,log_loss,brier,rps,accuracy
+benchmark,Frequencies,5471,1.0667,0.6445,0.2284,0.4533
+ordered_logit,M0,5471,0.9841,0.5863,0.2007,0.5202
+ordered_logit,M1a,5471,0.9802,0.5836,0.1993,0.5262
+ordered_logit,M1,5471,0.9814,0.5846,0.1997,0.5249
+ordered_logit,M3,5471,0.9833,0.5859,0.2002,0.5218
+gradient_boosting,M1a,5471,0.9855,0.5867,0.2004,0.5277
+neural_net,MLP-M1a,5471,0.98,0.5838,0.1993,0.5273
+neural_net,MLP-M3,5471,0.9852,0.5872,0.2008,0.5231
+neural_net,LineupNet,5471,0.9813,0.5846,0.1998,0.5231
+ensemble,Ensemble (M1a logit + LineupNet),5471,0.9791,0.5831,0.1991,0.524
+benchmark,Bet365,5471,0.9698,0.5768,0.1963,0.5324
+benchmark,Pinnacle,5471,0.9689,0.5763,0.1961,0.533

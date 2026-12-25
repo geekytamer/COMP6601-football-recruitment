@@ -1,0 +1,9 @@
+sample,unit,opponent_style,change_pct,ci_low_pct,ci_high_pct
+all six seasons,MID,defencePressure,-21.0,-105.0,64.0
+all six seasons,DEF,buildUpPlaySpeed,42.0,-69.0,154.0
+all six seasons,FWD,defenceTeamWidth,92.0,-73.0,258.0
+all six seasons,GK,chanceCreationShooting,-36.0,-277.0,204.0
+"trained before 2015/2016, opponents of 2015/2016",MID,defencePressure,-14.0,-97.0,69.0
+"trained before 2015/2016, opponents of 2015/2016",DEF,buildUpPlaySpeed,46.0,-42.0,135.0
+"trained before 2015/2016, opponents of 2015/2016",FWD,defenceTeamWidth,81.0,-54.0,216.0
+"trained before 2015/2016, opponents of 2015/2016",GK,chanceCreationShooting,-58.0,-296.0,179.0

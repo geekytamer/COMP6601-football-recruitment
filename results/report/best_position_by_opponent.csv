@@ -1,0 +1,19 @@
+sample,opponents,team_matches,best_GK,best_DEF,best_MID,best_FWD
+all six seasons,all,21848,0.0,0.359,0.498,0.143
+all six seasons,lowest quarter of defencePressure,5901,0.0,0.217,0.74,0.043
+all six seasons,highest quarter of defencePressure,5831,0.0,0.501,0.2,0.3
+all six seasons,lowest quarter of buildUpPlaySpeed,5501,0.0,0.013,0.712,0.275
+all six seasons,highest quarter of buildUpPlaySpeed,6145,0.0,0.832,0.099,0.069
+all six seasons,lowest quarter of defenceTeamWidth,5908,0.0,0.416,0.584,0.0
+all six seasons,highest quarter of defenceTeamWidth,5470,0.0,0.234,0.202,0.564
+all six seasons,lowest quarter of chanceCreationShooting,6071,0.0,0.284,0.604,0.112
+all six seasons,highest quarter of chanceCreationShooting,5740,0.0,0.466,0.357,0.178
+"trained before 2015/2016, opponents of 2015/2016",all,3643,0.0,0.319,0.578,0.103
+"trained before 2015/2016, opponents of 2015/2016",lowest quarter of defencePressure,939,0.0,0.324,0.672,0.004
+"trained before 2015/2016, opponents of 2015/2016",highest quarter of defencePressure,952,0.0,0.373,0.4,0.227
+"trained before 2015/2016, opponents of 2015/2016",lowest quarter of buildUpPlaySpeed,1085,0.0,0.0,0.788,0.212
+"trained before 2015/2016, opponents of 2015/2016",highest quarter of buildUpPlaySpeed,912,0.0,0.912,0.088,0.0
+"trained before 2015/2016, opponents of 2015/2016",lowest quarter of defenceTeamWidth,975,0.0,0.374,0.626,0.0
+"trained before 2015/2016, opponents of 2015/2016",highest quarter of defenceTeamWidth,996,0.0,0.186,0.438,0.377
+"trained before 2015/2016, opponents of 2015/2016",lowest quarter of chanceCreationShooting,964,0.0,0.257,0.663,0.08
+"trained before 2015/2016, opponents of 2015/2016",highest quarter of chanceCreationShooting,937,0.0,0.339,0.541,0.12

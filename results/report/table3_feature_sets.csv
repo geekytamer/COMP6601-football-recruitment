@@ -1,0 +1,6 @@
+model,inputs,adds
+M0,4,"elo_diff, form_pts_diff, form_gd_diff, form_sotd_diff"
+M1a,5,ovr_diff
+M1,10,"GK_rel_diff, DEF_rel_diff, MID_rel_diff, FWD_rel_diff, weakest_rel_diff"
+M2,26,"h_buildUpPlaySpeed, h_buildUpPlayPassing, h_chanceCreationPassing, h_chanceCreationCrossing, h_chanceCreationShooting, h_defencePressure, h_defenceAggression, h_defenceTeamWidth, a_buildUpPlaySpeed, a_buildUpPlayPassing, a_chanceCreationPassing, a_chanceCreationCrossing, a_chanceCreationShooting, a_defencePressure, a_defenceAggression, a_defenceTeamWidth"
+M3,31,"mx_speed_press, mx_mid_press, mx_def_speed, mx_fwd_width, mx_gk_shoot"

@@ -1,0 +1,7 @@
+data/raw/
+archive/
+reports/
+research_notes/
+*.zip
+__pycache__/
+.venv/

@@ -1,0 +1,2 @@
+n_team_seasons,slope_ppg_per_point,ci_low,ci_high,r2,mean_reversion,const,model_implied_slope
+419,0.0627,0.0336,0.0919,0.1057,-0.1735,0.0222,0.05

@@ -1,0 +1,25 @@
+learner,comparison,mean_diff,ci_low,ci_high,verdict
+ordered_logit,M1a - M0,-0.00397,-0.00646,-0.00174,first is better
+ordered_logit,M1 - M1a,0.00125,-0.00027,0.00255,no clear difference
+ordered_logit,M1 - M0,-0.00272,-0.00526,-5e-05,first is better
+ordered_logit,M2 - M1,0.00167,0.00035,0.00282,second is better
+ordered_logit,M3 - M2,0.00026,-0.00022,0.00077,no clear difference
+ordered_logit,M3 - M0,-0.00079,-0.00405,0.00233,no clear difference
+multinomial_logit,M1a - M0,-0.00411,-0.00638,-0.00204,first is better
+multinomial_logit,M1 - M1a,0.00083,-0.00058,0.00225,no clear difference
+multinomial_logit,M1 - M0,-0.00328,-0.00625,-0.00067,first is better
+multinomial_logit,M2 - M1,0.0021,0.00045,0.00387,second is better
+multinomial_logit,M3 - M2,0.00043,-0.00022,0.00109,no clear difference
+multinomial_logit,M3 - M0,-0.00074,-0.00399,0.00245,no clear difference
+gradient_boosting,M1a - M0,-0.0036,-0.00625,-0.00066,first is better
+gradient_boosting,M1 - M1a,0.00034,-0.00183,0.0024,no clear difference
+gradient_boosting,M1 - M0,-0.00326,-0.00682,0.00012,no clear difference
+gradient_boosting,M2 - M1,-0.00062,-0.00256,0.00122,no clear difference
+gradient_boosting,M3 - M2,-0.0,-0.00193,0.00172,no clear difference
+gradient_boosting,M3 - M0,-0.00388,-0.00755,0.0,no clear difference
+ordered_logit,M0 - Bet365,0.01432,0.01035,0.01841,second is better
+ordered_logit,M0 - Pinnacle,0.01523,0.011,0.01961,second is better
+ordered_logit,M1 - Bet365,0.0116,0.00716,0.01588,second is better
+ordered_logit,M1 - Pinnacle,0.0125,0.00826,0.01669,second is better
+ordered_logit,M3 - Bet365,0.01353,0.0093,0.01795,second is better
+ordered_logit,M3 - Pinnacle,0.01444,0.01,0.01877,second is better

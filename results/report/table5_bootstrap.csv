@@ -1,0 +1,12 @@
+comparison,learner,mean_diff,ci_low,ci_high,verdict
+M1a - M0,ordered_logit,-0.00397,-0.00646,-0.00174,first is better
+M1 - M1a,ordered_logit,0.00125,-0.00027,0.00255,no clear difference
+M2 - M1,ordered_logit,0.00167,0.00035,0.00282,second is better
+M3 - M2,ordered_logit,0.00026,-0.00022,0.00077,no clear difference
+M1a - M0,multinomial_logit,-0.00411,-0.00638,-0.00204,first is better
+M1a - M0,gradient_boosting,-0.0036,-0.00625,-0.00066,first is better
+LineupNet - M1a ordered logit,,0.00115,-0.00194,0.00413,no clear difference
+Ensemble (M1a logit + LineupNet) - M1a ordered logit,,-0.00103,-0.00243,0.00029,no clear difference
+MLP-M3 - M1a ordered logit,,0.0051,0.00259,0.00791,second is better
+M1 - Pinnacle,ordered_logit,0.0125,0.00826,0.01669,second is better
+Ensemble (M1a logit + LineupNet) - Pinnacle,,0.01023,0.00609,0.01406,second is better

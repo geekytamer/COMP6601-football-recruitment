@@ -1,0 +1,9 @@
+model,unit,starters_in_unit,pts_per_rating_point_season,ci_low,ci_high
+M1a (decision model),GK,1.0,0.169,0.133,0.206
+M1a (decision model),DEF,3.91,0.169,0.133,0.206
+M1a (decision model),MID,4.29,0.169,0.133,0.206
+M1a (decision model),FWD,1.78,0.169,0.133,0.206
+M1 (position units),GK,1.0,-0.104,-0.262,0.053
+M1 (position units),DEF,3.91,0.198,0.102,0.293
+M1 (position units),MID,4.29,0.232,0.15,0.313
+M1 (position units),FWD,1.78,0.143,0.023,0.263
