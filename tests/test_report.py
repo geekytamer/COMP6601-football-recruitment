@@ -49,6 +49,12 @@ def main() -> None:
                        "Germany": (0.0002, -0.0057, 0.0061), "England": (0.0026, -0.0020, 0.0072)}.items():
         close(g.loc[group, ["mean_diff", "ci_low", "ci_high"]], row, 4, group)
 
+    m = pd.read_csv(R / "model_choice_without_2015_16.csv").set_index(["model", "learner"])
+    close(m.loc[[("M1a", "ordered_logit"), ("M1", "ordered_logit")], "log_loss"], (0.9726, 0.9739), 4, "model choice")
+    ours = m.drop(["Bet365", "Pinnacle"], level="model")
+    simple = ours.loc[(slice(None), ["ordered_logit", "multinomial_logit", "gradient_boosting"]), :]
+    assert simple["log_loss"].idxmin() == ("M1a", "ordered_logit") and (ours["ci_high"] >= 0).all()
+
     v = pd.read_csv(R / "validation_by_season.csv").set_index("group")
     for group, n, row in (("all", 419, (0.063, 0.034, 0.092)),
                           ("unseen season 2015/2016", 84, (0.087, 0.022, 0.152))):
@@ -66,8 +72,8 @@ def main() -> None:
 
     for name in ("fig1_result_by_strength", "fig2_pipeline", "fig3_calibration"):
         assert (R / f"{name}.png").stat().st_size > 10_000, name
-    print("Tables IV and V, the season and league gains, the squad-change check and the "
-          "best-position numbers match the report")
+    print("Tables IV and V, the season and league gains, the model choice, the squad-change check "
+          "and the best-position numbers match the report")
 
 
 if __name__ == "__main__":

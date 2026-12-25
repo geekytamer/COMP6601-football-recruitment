@@ -107,6 +107,13 @@ def table5() -> pd.DataFrame:
                                               "ci_high", "verdict"]]
 
 
+def matchweek_interval(g: pd.DataFrame, d: np.ndarray, rng) -> np.ndarray:
+    block = pd.factorize(g["div"] + g["season"] + g["stage"].astype(str))[0]
+    sums, counts = np.bincount(block, d), np.bincount(block)
+    draw = rng.integers(0, len(sums), (N_BOOT, len(sums)))
+    return np.percentile(sums[draw].sum(1) / counts[draw].sum(1), [2.5, 97.5])
+
+
 def gain_splits(P: pd.DataFrame) -> pd.DataFrame:
     rng = np.random.default_rng(2026)
     a = pick(P, "M1a", "ordered_logit")
@@ -115,11 +122,7 @@ def gain_splits(P: pd.DataFrame) -> pd.DataFrame:
 
     def row(name, group, mask):
         g, d = a[mask], (a["ll"].values - other[name])[mask]
-        block = pd.factorize(g["div"] + g["season"] + g["stage"].astype(str))[0]
-        sums, counts = np.bincount(block, d), np.bincount(block)
-        draw = rng.integers(0, len(sums), (N_BOOT, len(sums)))
-        means = sums[draw].sum(1) / counts[draw].sum(1)
-        lo, hi = np.percentile(means, [2.5, 97.5])
+        lo, hi = matchweek_interval(g, d, rng)
         verdict = "M1a better" if hi < 0 else f"{name} better" if lo > 0 else "no clear difference"
         return {"comparison": f"M1a - {name}", "group": group, "matches": len(g), "mean_diff": d.mean(),
                 "ci_low": lo, "ci_high": hi, "verdict": verdict}
@@ -129,6 +132,19 @@ def gain_splits(P: pd.DataFrame) -> pd.DataFrame:
     rows += [row("M0", s, (a["season"] == s).values) for s in sorted(a["season"].unique())]
     rows += [row("M0", LEAGUE_NAMES[d], (a["div"] == d).values) for d in sorted(a["div"].unique())]
     return pd.DataFrame(rows)
+
+
+def choice_without_last_season(P: pd.DataFrame) -> pd.DataFrame:
+    rng = np.random.default_rng(2026)
+    early = P[P["season"] < P["season"].max()]
+    a = pick(early, "M1a", "ordered_logit")
+    rows = []
+    for model, learner in early[["model", "learner"]].drop_duplicates().values:
+        d = pick(early, model, learner)["ll"].values - a["ll"].values
+        lo, hi = matchweek_interval(a, d, rng)
+        rows.append({"model": model, "learner": learner, "matches": len(a), "log_loss": a["ll"].mean() + d.mean(),
+                     "minus_M1a_logit": d.mean(), "ci_low": lo, "ci_high": hi})
+    return pd.DataFrame(rows).sort_values("log_loss")
 
 
 def validation_by_season() -> pd.DataFrame:
@@ -300,6 +316,8 @@ def main() -> None:
             ("Table V: paired differences", "table5_bootstrap", table5(), 5),
             ("Gain from the starting-XI rating by season and league (negative = M1a better)",
              "gain_by_season_and_league", gain_splits(P), 4),
+            ("Model choice without 2015/16 (positive = worse than the M1a logit)",
+             "model_choice_without_2015_16", choice_without_last_season(P), 4),
             ("Squad changes against points per game, by season", "validation_by_season",
              validation_by_season(), 3),
             ("Best position to strengthen, share of opponents", "best_position_by_opponent", shares, 3),
